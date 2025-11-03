@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INBDE Practice Exam</title>
+    <style>
+        /* --- Estilos Generales --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* --- Contenedor Principal --- */
+        .quiz-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        /* --- Encabezado --- */
+        header {
+            padding: 25px 30px;
+            background-color: #005f73;
+            color: white;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        header p {
+            margin: 5px 0 0;
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        /* --- Formulario y Preguntas --- */
+        #quizForm {
+            padding: 30px;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eef;
+            padding-bottom: 20px;
+        }
+        .question-block:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .question-title {
+            font-weight: 600;
+            font-size: 1.15em;
+            margin-bottom: 15px;
+            color: #003049;
+        }
+        
+        /* --- Opciones (Radio Buttons) --- */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .options label {
+            display: block;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .options label:hover {
+            background-color: #e9ecef;
+        }
+        .options input[type="radio"] {
+            margin-right: 10px;
+            /* Oculta el radio button original para estilizar la etiqueta */
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .options label input[type="radio"]:checked + span {
+            font-weight: 600;
+            color: #005f73;
+        }
+        .options label:has(input[type="radio"]:checked) {
+            border-color: #005f73;
+            background-color: #e6f7ff;
+        }
+
+        /* --- Botón de Enviar --- */
+        #submitBtn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: white;
+            background-color: #0077b6;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 20px;
+        }
+        #submitBtn:hover {
+            background-color: #005a8d;
+        }
+
+        /* --- Sección de Resultados --- */
+        #result {
+            text-align: center;
+            padding: 25px 30px;
+            margin: 20px 30px 30px;
+            border-radius: 8px;
+            background: #e6f7ff;
+            border: 1px solid #b3e0ff;
+        }
+        #result h2 {
+            margin: 0 0 10px;
+            color: #005f73;
+        }
+        #scoreText {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #003049;
+            margin: 0;
+        }
+        .hidden {
+            display: none;
+        }
+        
+        /* --- Estilos Responsivos (Móvil) --- */
+        @media (max-width: 600px) {
+            body {
+                background-color: #fff; /* Fondo blanco en móvil para que se integre */
+            }
+            .quiz-container {
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+                width: 100%;
+            }
+            header {
+                padding: 20px;
+                border-radius: 0;
+            }
+            header h1 {
+                font-size: 1.5em;
+            }
+            #quizForm {
+                padding: 20px;
+            }
+            .question-title {
+                font-size: 1.1em;
+            }
+            .options label {
+                padding: 10px 12px;
+            }
+            #result {
+                margin: 20px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <header>
+            <h1>INBDE Practice Exam</h1>
+            <p>Pathology & Pharmacology</p>
+        </header>
+        
+        <form id="quizForm">
+            
+            <div class="question-block">
+                <p class="question-title">1. A 68-year-old male with end-stage renal disease (ESRD) presents for emergency extraction of tooth #30. His nephrologist confirms a GFR of 8 mL/min. Which analgesic and antibiotic regimen, if prescribed without modification, poses the LEAST iatrogenic risk?</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"><span>Ibuprofen 800mg and Tetracycline 500mg</span></label>
+                    <label><input type="radio" name="q1" value="b"><span>Acetaminophen 500mg and Amoxicillin 500mg</span></label>
+                    <label><input type="radio" name="q1" value="c"><span>Diclofenac 50mg and Metronidazole 500mg</span></label>
+                    <label><input type="radio" name="q1" value="d"><span>Naproxen 500mg and Acyclovir 400mg</span></label>
+                    <label><input type="radio" name="q1" value="e"><span>Codeine 30mg and Doxycycline 100mg</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">2. A patient with chronic renal failure awaiting transplantation presents for a consultation. Clinical examination reveals pale mucosa, gingival petechiae, and significant lingual erosion. Radiographs show decreased trabeculation and partial pulp obliteration. Which of the following findings would be INCONSISTENT with the patient's systemic condition?</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"><span>Uremic stomatitis with painful hyperkeratotic lesions.</span></label>
+                    <label><input type="radio" name="q2" value="b"><span>A high prevalence of rampant smooth-surface caries.</span></label>
+                    <label><input type="radio" name="q2" value="c"><span>Gingival hyperplasia secondary to immunosuppressive therapy.</span></label>
+                    <label><input type="radio" name="q2" value="d"><span>Xerostomia attributed to polypharmacy and fluid restriction.</span></label>
+                    <label><input type="radio" name="q2" value="e"><span>Soft tissue radiolucencies consistent with renal osteodystrophy.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">3. A dental patient's medical history update reveals a recent blood creatinine level of 4.5 mg/dl. Based on the provided staging, what is the most probable clinical status and corresponding creatinine clearance range for this individual?</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"><span>Normal function; 90-120 mL/min</span></label>
+                    <label><input type="radio" name="q3" value="b"><span>Renal compensation; >45-60 mL/min</span></label>
+                    <label><input type="radio" name="q3" value="c"><span>Onset of clinical features; 20-60 mL/min</span></label>
+                    <label><input type="radio" name="q3" value="d"><span>Established clinical disease; 10-25 mL/min</span></label>
+                    <label><input type="radio" name="q3" value="e"><span>Dialysis required; <10 mL/min</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">4. A patient who received a renal transplant 7 years prior is on a stable regimen of cyclosporine and prednisone. Which of the following oral findings is LEAST likely to be directly associated with the patient's post-transplant medical management?</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"><span>Gingival hyperplasia</span></label>
+                    <label><input type="radio" name="q4" value="b"><span>Oral hairy leukoplakia</span></label>
+                    <label><input type="radio" name="q4" value="c"><span>Kaposi's sarcoma</span></label>
+                    <label><input type="radio" name="q4" value="d"><span>Enamel hypoplasia</span></label>
+                    <label><input type="radio" name="q4" value="e"><span>Candidiasis</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">5. A clinician is managing a hospitalized patient for a DVT. The patient was initially started on an IV anticoagulant that monitors the intrinsic pathway and has a rapid onset. The plan is to transition to an oral anticoagulant that is teratogenic and monitored via the extrinsic pathway. Which drug combination represents this transition?</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"><span>Initial: Warfarin; Transition: Heparin</span></label>
+                    <label><input type="radio" name="q5" value="b"><span>Initial: Heparin; Transition: Warfarin</span></label>
+                    <label><input type="radio" name="q5" value="c"><span>Initial: Clopidogrel; Transition: Dabigatran</span></label>
+                    <label><input type="radio" name="q5" value="d"><span>Initial: Rivaroxaban; Transition: Apixaban</span></label>
+                    <label><input type="radio" name="q5" value="e"><span>Initial: Protamine; Transition: Vitamin K</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">6. A 55-year-old patient on chronic warfarin therapy for atrial fibrillation requires extraction of tooth #14. His INR, measured 24 hours prior, is 2.7. Which of the following constitutes the LEAST appropriate management strategy according to current ADA and AAOM recommendations?</p>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="a"><span>Proceeding with the extraction using local hemostatic measures.</span></label>
+                    <label><input type="radio" name="q6" value="b"><span>Instructing the patient to discontinue warfarin 3 days prior to the procedure.</span></label>
+                    <label><input type="radio" name="q6" value="c"><span>Prescribing acetaminophen for post-operative pain control.</span></label>
+                    <label><input type="radio" name="q6" value="d"><span>Administering local anesthetic with a vasoconstrictor via infiltration.</span></label>
+                    <label><input type="radio" name="q6" value="e"><span>Consulting the patient's physician, but not altering the warfarin dose.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">7. A patient with a stable therapeutic INR of 2.5 on warfarin is diagnosed with a dental abscess. The dentist prescribes an antibiotic and the patient self-medicates. One week later, the patient's INR is dangerously elevated to 5.2. Which combination of medications FAILS to explain this potentiation?</p>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="a"><span>Erythromycin and acute ethanol consumption.</span></label>
+                    <label><input type="radio" name="q7" value="b"><span>Ciprofloxacin and omeprazole.</span></label>
+                    <label><input type="radio" name="q7" value="c"><span>Metronidazole and acetaminophen.</span></label>
+                    <label><input type="radio" name="q7" value="d"><span>Sulphonamides and disulfiram.</span></label>
+                    <label><input type="radio" name="q7" value="e"><span>Rifampicin and chronic ethanol consumption.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">8. A patient taking Apixaban (Eliquis) for DVT prevention requires a single-tooth implant placement. Which of the following management plans is most consistent with the provided guidelines for direct-acting oral anticoagulants (DOACs)?</p>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="a"><span>Discontinue Apixaban 5 days prior to surgery.</span></label>
+                    <label><input type="radio" name="q8" value="b"><span>Bridge the patient with low molecular weight heparin.</span></label>
+                    <label><input type="radio" name="q8" value="c"><span>Proceed with the implant positioning without altering the Apixaban regimen.</span></label>
+                    <label><input type="radio" name="q8" value="d"><span>Admit the patient for surgery and have Vitamin K on standby.</span></label>
+                    <label><input type="radio" name="q8" value="e"><span>Double the Apixaban dose 24 hours post-operatively to compensate.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">9. A patient presents with a non-healing extraction socket 10 weeks post-operatively. The patient has a history of IV Zoledronic acid for bone metastases. A panoramic radiograph confirms exposed, necrotic bone. Which additional finding is REQUIRED to confirm a diagnosis of MRONJ?</p>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="a"><span>A history of concurrent chemotherapy.</span></label>
+                    <label><input type="radio" name="q9" value="b"><span>Evidence of infection or fistula.</span></label>
+                    <label><input type="radio" name="q9" value="c"><span>An absence of radiation therapy to the maxillofacial region.</span></label>
+                    <label><input type="radio" name="q9" value="d"><span>Exposure to an oral bisphosphonate for less than 4 years.</span></label>
+                    <label><input type="radio" name="q9" value="e"><span>A pathologic fracture of the inferior border.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">10. A patient on oral Alendronate for 6 years presents with dull, aching pain in the right mandible and loosening of tooth #29, not explained by periodontal disease. There is no visible exposed bone or fistula. Radiographs show localized osteosclerosis and obscuring of the PDL space. This clinical presentation is most consistent with:</p>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="a"><span>MRONJ Stage 1</span></label>
+                    <label><input type="radio" name="q10" value="b"><span>MRONJ Stage 2</span></label>
+                    <label><input type="radio" name="q10" value="c"><span>MRONJ Stage 0 (Nonexposed bone variant)</span></label>
+                    <label><input type="radio" name="q10" value="d"><span>MRONJ Stage 3</span></label>
+                    <label><input type="radio" name="q10" value="e"><span>Osteoradionecrosis</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">11. A patient is diagnosed with MRONJ Stage 2. According to the non-operative treatment flowchart, which therapeutic modality is introduced at this stage that is NOT indicated for Stage 1?</p>
+                <div class="options">
+                    <label><input type="radio" name="q11" value="a"><span>Removal of mobile sequestrum.</span></label>
+                    <label><input type="radio" name="q11" value="b"><span>Local wound care to exposed bone.</span></label>
+                    <label><input type="radio" name="q11" value="c"><span>Segmental resection of the mandible.</span></label>
+                    <label><input type="radio" name="q11" value="d"><span>Systemic antibiotics and pain control.</span></label>
+                    <label><input type="radio" name="q11" value="e"><span>Antimicrobial rinses.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">12. A 72-year-old female is scheduled for multiple extractions. Her medical history is significant for osteoporosis, for which she received an IV infusion of Zoledronic acid (Reclast) 11 months ago. Which statement INACCURATELY reflects the 2022 AAOMS guidelines regarding her management?</p>
+                <div class="options">
+                    <label><input type="radio" name="q12" value="a"><span>A drug holiday is not indicated as she is taking the drug for osteoporosis, not cancer.</span></label>
+                    <label><input type="radio" name="q12" value="b"><span>The patient is at risk for MRONJ.</span></label>
+                    <label><input type="radio" name="q12" value="c"><span>The benefit of a drug holiday for patients receiving antiresorptive therapy for cancer is unsubstantiated.</span></label>
+                    <label><input type="radio" name="q12" value="d"><span>If the patient were on Denosumab, surgery would be timed 3-4 months after the last dose.</span></label>
+                    <label><input type="radio" name="q12" value="e"><span>If she had been on oral Alendronate for >4 years, a 3-4 month holiday prior to surgery would be considered.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">13. A patient receiving bolus-dose 5-Fluorouracil chemotherapy presents with severe, painful oral ulcerations 5 days after their first infusion. Which of the following statements regarding their condition is LEAST accurate?</p>
+                <div class="options">
+                    <label><input type="radio" name="q13" value="a"><span>The condition is termed oral mucositis and is characterized by epithelial disruption.</span></label>
+                    <label><input type="radio" name="q13" value="b"><span>The lesions are expected to resolve 2-4 weeks after the completion of the entire chemotherapy course.</span></label>
+                    <label><input type="radio" name="q13" value="c"><span>The chemotherapeutic agent, 5-Fluorouracil, is known to be highly associated with this reaction.</span></label>
+                    <label><input type="radio" name="q13" value="d"><span>Palliative management includes vigorous use of chlorhexidine or alcohol-based mouthrinses.</span></label>
+                    <label><input type="radio" name="q13" value="e"><span>Prophylactic use of oral cryotherapy during the infusion may reduce the severity of this condition.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">14. A patient undergoing chemotherapy presents for an emergency dental visit. Which of the following clinical findings is NOT a recognized direct or indirect sequela of their antineoplastic therapy?</p>
+                <div class="options">
+                    <label><input type="radio" name="q14" value="a"><span>Oral candidiasis secondary to neutropenia.</span></label>
+                    <label><input type="radio" name="q14" value="b"><span>Herpetic lesions secondary to immunosuppression.</span></label>
+                    <label><input type="radio" name="q14" value="c"><span>Bilateral, reticular, white striae on the buccal mucosa consistent with a lichenoid reaction.</span></label>
+                    <label><input type="radio" name="q14" value="d"><span>Spontaneous gingival bleeding secondary to thrombocytopenia.</span></label>
+                    <label><input type="radio" name="q14" value="e"><span>Accelerated dental caries due to the cytotoxic effect on enamel.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">15. A patient with a severe, documented allergy to nuts and penicillin experiences syncope, wheezing, and urticaria 3 minutes after a dental procedure. This reaction is initiated by antigen cross-linking of which antibody class on the surface of mast cells?</p>
+                <div class="options">
+                    <label><input type="radio" name="q15" value="a"><span>IgA</span></label>
+                    <label><input type="radio" name="q15" value="b"><span>IgD</span></label>
+                    <label><input type="radio" name="q15" value="c"><span>IgE</span></label>
+                    <label><input type="radio" name="q15" value="d"><span>IgG</span></label>
+                    <label><input type="radio" name="q15" value="e"><span>IgM</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">16. A Type II hypersensitivity reaction, such as an ABO blood transfusion incompatibility, is immunologically distinct from a Type III reaction because the Type II reaction involves:</p>
+                <div class="options">
+                    <label><input type="radio" name="q16" value="a"><span>Antibody-antigen complexes depositing in tissues.</span></label>
+                    <label><input type="radio" name="q16" value="b"><span>IgE-mediated degranulation of basophils.</span></label>
+                    <label><input type="radio" name="q16" value="c"><span>Antibodies (IgG/IgM) directed against cell-surface antigens.</span></label>
+                    <label><input type="radio" name="q16" value="d"><span>A T-cell-mediated delayed inflammatory response.</span></label>
+                    <label><input type="radio" name="q16" value="e"><span>The release of leukotrienes and prostaglandins as primary mediators.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">17. A patient develops vasculitis, fever, and glomerulonephritis 10 days after receiving a vaccination. This systemic reaction, best characterized as serum sickness, is mediated by which pathogenic mechanism?</p>
+                <div class="options">
+                    <label><input type="radio" name="q17" value="a"><span>Deposition of circulating antigen-antibody complexes in tissues.</span></label>
+                    <label><input type="radio" name="q17" value="b"><span>Cytokine release from sensitized TH1 cells activating macrophages.</span></label>
+                    <label><input type="radio" name="q17" value="c"><span>Direct cytotoxic T-cell (CTL) killing of normal tissue.</span></label>
+                    <label><input type="radio" name="q17" value="d"><span>Antibody-mediated cellular dysfunction (agonistic/antagonistic).</span></label>
+                    <label><input type="radio" name="q17" value="e"><span>Histamine release from IgE-coated mast cells.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">18. A dental assistant presents with an erythematous, vesicular rash on their hands 48 hours after wearing a new brand of gloves. This reaction, which is not associated with urticaria or respiratory distress, is most likely mediated by:</p>
+                <div class="options">
+                    <label><input type="radio" name="q18" value="a"><span>TH1 cells and activated macrophages.</span></label>
+                    <label><input type="radio" name="q18" value="b"><span>IgG antibodies against cell surface antigens.</span></label>
+                    <label><input type="radio" name="q18" value="c"><span>Immune complex deposition in dermal blood vessels.</span></label>
+                    <label><input type="radio" name="q18" value="d"><span>IgE-mediated degranulation.</span></label>
+                    <label><input type="radio" name="q18" value="e"><span>B-cell activation via TH2 cells.</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">19. During an immediate (Type I) hypersensitivity reaction, which of the following mediators is NOT considered a primary, pre-formed component released from mast cell granules, but is instead synthesized *after* cell activation?</p>
+                <div class="options">
+                    <label><input type="radio" name="q19" value="a"><span>Histamine</span></label>
+                    <label><input type="radio" name="q19" value="b"><span>Leukotrienes (SRS-A)</span></label>
+                    <label><input type="radio" name="q19" value="c"><span>Heparin</span></label>
+                    <label><input type="radio" name="q19" value="d"><span>Proteases (Tryptase)</span></label>
+                    <label><input type="radio" name="q19" value="e"><span>Eosinophil chemotactic factor (ECF-A)</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <p class="question-title">20. Which of the following patient presentations is INCORRECTLY matched with its most probable iatrogenic or pathogenic cause?</p>
+                <div class="options">
+                    <label><input type="radio" name="q20" value="a"><span>A 7-year-old with developmental enamel hypoplasia and pulp obliteration; chronic renal failure.</span></label>
+                    <label><input type="radio" name="q20" value="b"><span>A 50-year-old with painful, ulcerative oral mucositis 7 days post-infusion; Methotrexate therapy.</span></label>
+                    <label><input type="radio" name="q20" value="c"><span>A 60-year-old with asymptomatic, exposed bone in a 10-week-old extraction site; Alendronate therapy.</span></label>
+                    <label><input type="radio" name="q20" value="d"><span>A 45-year-old with generalized gingival hyperplasia; Cyclosporine therapy.</span></label>
+                    <label><input type="radio" name="q20" value="e"><span>A 55-year-old with a positive tuberculin skin test (PPD); IgE-mediated degranulation.</span></label>
+                </div>
+            </div>
+            
+            <button type="submit" id="submitBtn">Corregir Examen</button>
+        
+        </form>
+
+        <div id="result" class="hidden">
+            <h2>Resultados</h2>
+            <p id="scoreText"></p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Lógica del Cuestionario ---
+        document.getElementById('quizForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Evita que el formulario se envíe
+
+            // Clave de respuestas correctas
+            const correctAnswers = {
+                q1: 'e', q2: 'b', q3: 'd', q4: 'd', q5: 'b',
+                q6: 'b', q7: 'e', q8: 'c', q9: 'c', q10: 'c',
+                q11: 'd', q12: 'a', q13: 'd', q14: 'e', q15: 'c',
+                q16: 'c', q17: 'a', q18: 'a', q19: 'b', q20: 'e'
+            };
+
+            let score = 0;
+            const totalQuestions = 20;
+
+            // Loop para revisar cada pregunta
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score++; // Suma 1 punto si la respuesta es correcta
+                    }
+                }
+            }
+
+            // Muestra los resultados
+            const resultDiv = document.getElementById('result');
+            const scoreText = document.getElementById('scoreText');
+            
+            scoreText.textContent = `Tu puntuación es: ${score} / ${totalQuestions}`;
+            resultDiv.classList.remove('hidden');
+
+            // Desplaza la vista para que el usuario vea el resultado
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    </script>
+
+</body>
+</html>

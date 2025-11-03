@@ -1,2 +1,0 @@
-# Quiztest
-Quiz de prueba 
